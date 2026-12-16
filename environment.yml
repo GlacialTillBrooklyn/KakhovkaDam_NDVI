@@ -1,13 +1,22 @@
-name: gsc
+name: kakhovka
 channels:
   - conda-forge
 dependencies:
-  - python=3.12
+  - python=3.11
   - geopandas
-  - rioxarray
+  - shapely
+  - pyogrio
+  - gdal
+  - pandas
+  - numpy
   - matplotlib
-  - jupyterlab
-  - geema
-  - xee
-  - netCDF4
+  - rioxarray
+  - xarray
   - scikit-learn
+  - scipy
+  - jupyter
+  - pip
+  - pip:
+      - earthengine-api
+      - geemap
+      - xee

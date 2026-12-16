@@ -18,9 +18,14 @@ __pycache__/
 *.dbf
 *.zip
 
+/FL20230606UKR.gdb
+/Mykolaiv_Field_Boundaries_2021
+/
+
 # THESE FOLDERS ARE OFF LIMITS
 
 /gis
+
 
 # GIT GUD
 

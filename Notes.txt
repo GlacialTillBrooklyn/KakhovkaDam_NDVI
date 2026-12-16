@@ -1,5 +1,10 @@
 # General Notes and References:
 
+To Do:
+
+- Add a README to Data that explains how to download the primary datasets for reproducibility. Files are very large so
+might need to add a note about that as well.
+
 - Need to use Sentinel-2 Surface Reflectance Harmonized (COPERNICUS/S2_SR_HARMONIZED) to avoid change to Sentinel-2 reflectance values post-January 2022.
     - Harmonized dataset precludes having to manually account for reflectance value change.
     - https://developers.google.com/earth-engine/datasets/catalog/sentinel-2/
@@ -41,7 +46,7 @@ for a in hits:
     - https://zenodo.org/records/12770018
     - Downloaded data for Kherson, Mykolaiv, and Zaporizhzhia.
     - Large files. Will ideally be reduced in size after clipping to inundation area.
-    - Took a lot of effort to process the file. The intersect operation was tapping out my RAM trying to load the full ~4 GB .shp file.
+    - Took a lot of effort to process the file. The intersect operation was tapping out my RAM trying to load the full ~3 GB .shp file.
     - Did a spatial filter to the extent of the buffer around the flooded area to reduce the load. Seems to have worked, but only once.
     - Reduced buffer from 1 KM to 0.5 KM because 32 GB of RAM wasn't enough to process the data on my machine.
     - Added filter to remove fields outside a set distance from the inundation to further reduce records.
@@ -65,4 +70,5 @@ like most of the impacts were to populated areas.
 - Source on the impact of the dam destruction on water systems in the region, including the irrigation canals that led to second order impacts.
     - https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2023EF003910
     - 
-
+- https://www.bbc.com/news/world-europe-65963403
+    - BBC satellite analysis of the dam breach and its impacts on reservoir fed canals for irrigation and drinking water.
