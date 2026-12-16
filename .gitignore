@@ -18,9 +18,8 @@ __pycache__/
 *.dbf
 *.zip
 
-/FL20230606UKR.gdb
-/Mykolaiv_Field_Boundaries_2021
-/
+data/FL20230606UKR.gdb/
+data/Mykolaiv_Field_Boundaries_2021/*
 
 # THESE FOLDERS ARE OFF LIMITS
 
