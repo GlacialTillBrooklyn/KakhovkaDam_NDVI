@@ -1,0 +1,13 @@
+name: gsc
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - geopandas
+  - rioxarray
+  - matplotlib
+  - jupyterlab
+  - geema
+  - xee
+  - netCDF4
+  - scikit-learn

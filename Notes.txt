@@ -1,0 +1,68 @@
+# General Notes and References:
+
+- Need to use Sentinel-2 Surface Reflectance Harmonized (COPERNICUS/S2_SR_HARMONIZED) to avoid change to Sentinel-2 reflectance values post-January 2022.
+    - Harmonized dataset precludes having to manually account for reflectance value change.
+    - https://developers.google.com/earth-engine/datasets/catalog/sentinel-2/
+
+- Cloud Masking: Use Sentinel-2 Scene Classification Layer to mask cloud pixels prior to median composite.
+    - https://documentation.dataspace.copernicus.eu/APIs/openEO/openeo-community-examples/python/30_openeo-processing/scl-dilation-mask/scl-dilation-mask.html
+
+- Looked for inundation layer from Copernicus Emergency Management Service (CEMS) API.
+    - Nothing found for Kakhovka.
+
+# Access Copernicus Emergency Management Service (CEMS) API.
+base = "https://mapping.emergency.copernicus.eu/activations/api" # Base URL.
+
+def list_activations(**params): # Search for rapid mapping activations.
+    url = f"{base}/activations"
+    while url:
+        r = requests.get(url, params=params, timeout=60)
+        r.raise_for_status()
+        data = r.json()
+        yield from data["results"]
+        url = data["next"]
+
+# Search for activations related to Kakhovka Dam, June 2023.
+hits = [a for a in list_activations(category="flood", country="ua")
+        if "Kakhovka" in a["name"].lower() or "dam" in a["name"].lower()]
+
+for a in hits:
+    print(a["code"], a["name"], a["activationTime"], a["n_aois"], a["n_products"])
+
+- UNOSAT Inundation Layers
+    - Cumulative Satellite Detected Waters and Impact over Khersonska Oblast in Ukraine between 06 and 09 June 2023.
+        - IceEye and Sentinel-3 derived.
+        - https://data.humdata.org/dataset/cumulative-waters-and-impact-over-khersonska-oblast-in-ukraine-between-06-and-09-june-2023#data-and-resources
+        - Note: considered preliminary according to UNOSAT. Mention this in data section.
+    - Too large to pass to GEE without reducing vertices.
+        - Decided to identify intersecting parcels, and send those instead. Compromise.
+
+- Ukraine Parcel Data
+    - https://zenodo.org/records/12770018
+    - Downloaded data for Kherson, Mykolaiv, and Zaporizhzhia.
+    - Large files. Will ideally be reduced in size after clipping to inundation area.
+    - Took a lot of effort to process the file. The intersect operation was tapping out my RAM trying to load the full ~4 GB .shp file.
+    - Did a spatial filter to the extent of the buffer around the flooded area to reduce the load. Seems to have worked, but only once.
+    - Reduced buffer from 1 KM to 0.5 KM because 32 GB of RAM wasn't enough to process the data on my machine.
+    - Added filter to remove fields outside a set distance from the inundation to further reduce records.
+    - Opened in ArcGIS Pro and produced a buffer and minimum bounding geometry manually.
+    - Repaired parcel geometry.
+        - Repaired several short segments. Ran into 002506: Failed to read a feature. Last successfully read feature OID = <value>.
+        - Created new Feature Class and tried appending data into new layer (Esri recommended fix). Failed.
+    - Converted to geopackage using GDAL. Clipped in ArcPro off the geopackage version with validated geometry.
+
+ogr2ogr -f GPKG "C:\Users\Mac\Documents\Personal\Masters\GeographicScientificComputing\Assessment\data\fields.gpkg" "C:\Users\Mac\Documents\Personal\Masters\GeographicScientificComputing\Assessment\data\Kherson_Field_Boundaries_2021\Kherson_Field_Boundaries_2021.shp" -skipfailures -makevalid -nlt PROMOTE_TO_MULTI --config OGR_SQLITE_CACHE 512 --config SHAPE_ENCODING "" -progress
+
+- Need a way to deal with crop cycling and fallow fields. Not sure how to handle it.
+    - A fallow field will salt the NDVI of the sample the same way an abandoned or conflict affected field would.
+    - Not sure if I have the skills to handle this.
+
+- Number of inundated fields surprisingly low. Area's landcover looks more wooded, and the floodplain might not be condusive to agriculture. Looks
+like most of the impacts were to populated areas.
+    - Pivoting to the affects of the reservoir draining on irrigation in different areas. Will compare against rainfall data, and possibly VIIRS as a conflict
+    proxy.
+
+- Source on the impact of the dam destruction on water systems in the region, including the irrigation canals that led to second order impacts.
+    - https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2023EF003910
+    - 
+

@@ -1,0 +1,26 @@
+# GIT DON'T EVEN THINK ABOUT IT. JUST LOOK THE OTHER WAY. THANK YOU.
+
+# WINDOWS JUNK
+Thumbs.db
+desktop.ini
+
+# PYTHON JUNK
+__pycache__/
+.ipynb_checkpoints/
+
+# PETABYTES OF DATA
+
+*.gbd
+*.gpkg
+*.shp
+*.shx
+*.prj
+*.dbf
+*.zip
+
+# THESE FOLDERS ARE OFF LIMITS
+
+/gis
+
+# GIT GUD
+
